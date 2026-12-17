@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="theme-color" content="#4a0712">
+  <title>The Wedding Of Dian &amp; Shafwan — 10 Januari 2027</title>
+
+  <!-- Aesthetic Typography: Script, Luxury Serif, Clean Sans & Arabic Calligraphy -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Desktop ambient velvet backdrop -->
+  <div class="desktop-ambient" aria-hidden="true"></div>
+
+  <!-- Centered Responsive Mobile App Shell (100% flexible on Android & iPhone) -->
+  <div class="app-shell" id="appShell">
+
+    <!-- ==================== COVER UTAMA (cover.png) ==================== -->
+    <section class="cover-overlay cover-1 is-active" id="cover1" aria-label="Cover Utama Undangan">
+      <div class="cover1-frame">
+        <img src="cover.png" alt="Undangan Pernikahan Dian &amp; Shafwan" class="cover1-img">
+        <!-- Subtle shimmering gold aura over wax seal -->
+        <button type="button" class="cover1-seal-hotspot" id="btnSealOpen" aria-label="Ketuk segel amplop untuk membuka">
+          <span class="seal-pulse-ring" aria-hidden="true"></span>
+        </button>
+        <!-- Exact clickable target positioned directly on "CLICK TO SEE MORE" in cover.png -->
+        <button type="button" class="cover1-click-hotspot" id="btnCover1Open" aria-label="Click here untuk membuka cover kedua">
+          <span class="hotspot-shimmer" aria-hidden="true"></span>
+          <span class="hotspot-hint">Ketuk untuk membuka</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== COVER KEDUA (bg2, bg3, bg6 motion) ==================== -->
+    <section class="cover-overlay cover-2" id="cover2" aria-label="Cover Pembuka Undangan" aria-hidden="true">
+      <!-- Smooth alternating Ken Burns motion gallery -->
+      <div class="cover2-slideshow" aria-hidden="true">
+        <div class="cover2-slide is-showing" data-motion="pan-zoom-in">
+          <img src="bg2.jpg" alt="" class="cover2-bg-img">
+        </div>
+        <div class="cover2-slide" data-motion="float-zoom-out">
+          <img src="bg3.jpg" alt="" class="cover2-bg-img">
+        </div>
+        <div class="cover2-slide" data-motion="pan-right-zoom">
+          <img src="bg6.jpg" alt="" class="cover2-bg-img">
+        </div>
+      </div>
+
+      <!-- Soft cream gradient top veil + deep burgundy bottom velvet fade -->
+      <div class="cover2-top-veil" aria-hidden="true"></div>
+      <div class="cover2-bottom-veil" aria-hidden="true"></div>
+
+      <!-- Floating micro gold dust -->
+      <div class="floating-sparkles" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="cover2-content">
+        <header class="cover2-header">
+          <p class="cover2-subtitle">The Wedding Of</p>
+          <h1 class="cover2-couple-title">Dian &amp; Shafwan</h1>
+          <div class="cover2-ornament" aria-hidden="true">
+            <span class="orn-line"></span>
+            <span class="orn-diamond"></span>
+            <span class="orn-line"></span>
+          </div>
+        </header>
+
+        <footer class="cover2-footer">
+          <div class="guest-box">
+            <p class="guest-greeting">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+            <p class="guest-name" id="guestName">Tamu Undangan</p>
+          </div>
+          <button type="button" class="btn-mini-open" id="btnOpenInvitation">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-9Z"/>
+              <path d="m4.5 7 7.5 5.5L19.5 7"/>
+            </svg>
+            <span>Open</span>
+          </button>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ==================== FIXED MAIN BACKGROUND (bgcard.jpg) ==================== -->
+    <!-- Locked outside the scroll container so it NEVER scrolls on iPhone Safari or Android Chrome -->
+    <div class="fixed-bg-layer" aria-hidden="true">
+      <img src="bgcard.jpg" alt="" class="fixed-bg-img">
+      <div class="fixed-bg-vignette"></div>
+      <canvas class="petal-canvas" id="petalCanvas"></canvas>
+    </div>
+
+    <!-- Top reading progress hairline -->
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+    </div>
+
+    <!-- ==================== MAIN SCROLLABLE INVITATION (SLIDES 1 - 8) ==================== -->
+    <main class="slides-scroller" id="slidesScroller" tabindex="-1">
+
+      <!-- SLIDE 1: Hero Invitation & Countdown (bg9.jpg) -->
+      <section class="slide slide-1 anim-reveal" id="slide-1" data-anim="veil-curtain">
+        <div class="slide1-card">
+          <div class="slide1-photo-wrap">
+            <img src="bg9.jpg" alt="Dian &amp; Shafwan" class="slide1-photo">
+            <div class="slide1-top-wash" aria-hidden="true"></div>
+            <div class="slide1-bottom-wash" aria-hidden="true"></div>
+
+            <!-- Top Text inside clear upper area of bg9.jpg -->
+            <div class="slide1-top-text stagger-item">
+              <p class="slide1-eyebrow">You Are Invited To The Wedding Of</p>
+              <h2 class="slide1-couple">Dian &amp; Shafwan</h2>
+            </div>
+
+            <!-- Bottom Countdown inside aesthetic velvet overlay -->
+            <div class="slide1-countdown-area stagger-item">
+              <div class="date-pill">
+                <span class="date-pill-dot" aria-hidden="true"></span>
+                <span>Minggu, 10 Januari 2027</span>
+                <span class="date-pill-dot" aria-hidden="true"></span>
+              </div>
+
+              <div class="countdown-grid" id="countdownGrid" role="timer" aria-label="Hitung mundur menuju akad nikah">
+                <div class="cd-box">
+                  <span class="cd-num" id="cdDays">00</span>
+                  <span class="cd-label">Hari</span>
+                </div>
+                <div class="cd-box">
+                  <span class="cd-num" id="cdHours">00</span>
+                  <span class="cd-label">Jam</span>
+                </div>
+                <div class="cd-box">
+                  <span class="cd-num" id="cdMinutes">00</span>
+                  <span class="cd-label">Menit</span>
+                </div>
+                <div class="cd-box">
+                  <span class="cd-num" id="cdSeconds">00</span>
+                  <span class="cd-label">Detik</span>
+                </div>
+              </div>
+              <p class="countdown-status" id="countdownStatus" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="scroll-cue" aria-hidden="true">
+          <span>Scroll perlahan</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Surah Ar-Rum (kata.jpg + bg5.jpg Landscape 3D Shadow) -->
+      <section class="slide slide-2 anim-reveal" id="slide-2" data-anim="origami-3d">
+        <div class="slide2-composite">
+          <!-- Landscape photo bg5.jpg with 3D floating shadow -->
+          <div class="landscape-3d-frame stagger-item" id="landscape3dCard">
+            <div class="landscape-3d-inner">
+              <img src="bg5.jpg" alt="Dian &amp; Shafwan" class="landscape-3d-img">
+              <div class="landscape-3d-gloss" aria-hidden="true"></div>
+            </div>
+            <div class="landscape-3d-shadow" aria-hidden="true"></div>
+          </div>
+
+          <!-- Surah Ar-Rum Card using kata.jpg -->
+          <article class="kata-card stagger-item">
+            <img src="kata.jpg" alt="" class="kata-bg-img" aria-hidden="true">
+            <div class="kata-content">
+              <div class="kata-ornament" aria-hidden="true">
+                <span class="orn-line dark"></span>
+                <span class="orn-gem">✦</span>
+                <span class="orn-line dark"></span>
+              </div>
+
+              <p class="quran-arabic" dir="rtl" lang="ar">
+                وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِقَوْمٍ يَتَفَكَّرُونَ
+              </p>
+
+              <p class="quran-translation">
+                “Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.”
+              </p>
+
+              <p class="quran-ref">— QS. Ar-Rum : 21 —</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Data Mempelai (Full-Screen 3D Aesthetic Oval: bride.jpg & groom.jpg) -->
+      <section class="slide slide-3" id="slide-3">
+        <div class="slide-section-intro anim-reveal" data-anim="soft-glide-down">
+          <p class="section-kicker">Mempelai Berbahagia</p>
+          <p class="section-sub">Bismillahirrahmanirrahim</p>
+        </div>
+
+        <!-- Bride Full-Screen 3D Oval -->
+        <article class="couple-oval-stage anim-reveal" data-anim="oval-bloom-left">
+          <div class="oval-3d-shell">
+            <div class="oval-3d-halo" aria-hidden="true"></div>
+            <div class="oval-3d-frame">
+              <img src="bride.jpg" alt="Nurdian Alfahera, S.Pd" class="oval-photo oval-photo-bride">
+              <div class="oval-inner-bevel" aria-hidden="true"></div>
+
+              <!-- Identity positioned cleanly inside the blank upper backdrop of bride.jpg -->
+              <div class="oval-identity oval-identity-bride">
+                <span class="role-badge">Mempelai Wanita</span>
+                <h3 class="person-name">Nurdian Alfahera, S.Pd</h3>
+                <p class="person-parents">Putri Ketiga dari Bapak Masdar dan Ibu Nurlina</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Ornamental Ampersand Connector -->
+        <div class="couple-ampersand anim-reveal" data-anim="scale-bloom" aria-hidden="true">
+          <span class="amp-line"></span>
+          <span class="amp-char">&amp;</span>
+          <span class="amp-line"></span>
+        </div>
+
+        <!-- Groom Full-Screen 3D Oval -->
+        <article class="couple-oval-stage anim-reveal" data-anim="oval-bloom-right">
+          <div class="oval-3d-shell">
+            <div class="oval-3d-halo" aria-hidden="true"></div>
+            <div class="oval-3d-frame">
+              <img src="groom.jpg" alt="Shafwan" class="oval-photo oval-photo-groom">
+              <div class="oval-inner-bevel" aria-hidden="true"></div>
+
+              <!-- Identity positioned cleanly inside the blank upper backdrop of groom.jpg -->
+              <div class="oval-identity oval-identity-groom">
+                <span class="role-badge">Mempelai Pria</span>
+                <h3 class="person-name">Shafwan</h3>
+                <p class="person-parents">Putra Pertama dari Bapak Ahmad. H dengan Ibu Anugrawati</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- SLIDE 4: Agenda Acara (bg8.jpg Akad Nikah & bg1.jpg Perjamuan) -->
+      <section class="slide slide-4" id="slide-4">
+        <div class="slide-section-intro anim-reveal" data-anim="soft-glide-down">
+          <p class="section-kicker">Rangkaian Acara</p>
+          <h2 class="section-title">Agenda Pernikahan</h2>
+        </div>
+
+        <div class="agenda-stack">
+          <!-- Akad Nikah (bg8.jpg) -->
+          <article class="agenda-card anim-reveal" data-anim="wing-left">
+            <div class="agenda-photo-box">
+              <img src="bg8.jpg" alt="Akad Nikah Dian &amp; Shafwan" class="agenda-photo">
+              <div class="agenda-photo-overlay" aria-hidden="true"></div>
+            </div>
+            <div class="agenda-body">
+              <h3 class="agenda-name">Akad Nikah</h3>
+              <ul class="agenda-meta">
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                  <span>Minggu, 10 Januari 2027</span>
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  <span>Pukul 10.00 - Selesai</span>
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                  <span>Di Kediaman Mempelai Wanita</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Perjamuan (bg1.jpg) -->
+          <article class="agenda-card anim-reveal" data-anim="wing-right">
+            <div class="agenda-photo-box">
+              <img src="bg1.jpg" alt="Perjamuan Dian &amp; Shafwan" class="agenda-photo">
+              <div class="agenda-photo-overlay" aria-hidden="true"></div>
+            </div>
+            <div class="agenda-body">
+              <h3 class="agenda-name">Perjamuan</h3>
+              <ul class="agenda-meta">
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                  <span>Minggu, 10 Januari 2027</span>
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  <span>Pukul 20.00 - Selesai</span>
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                  <span>Di Kediaman Mempelai Wanita</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="agenda-actions anim-reveal" data-anim="fade-up-soft">
+          <button type="button" class="btn-gold-outline" id="btnSaveCalendar">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4"/></svg>
+            <span>Simpan Pengingat Kalender</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Gallery Wedding (All Prewedding Photos) -->
+      <section class="slide slide-5" id="slide-5">
+        <div class="slide-section-intro anim-reveal" data-anim="soft-glide-down">
+          <p class="section-kicker">Momen Bahagia</p>
+          <h2 class="section-title">Gallery Wedding</h2>
+          <p class="section-desc">Ketuk foto untuk memperbesar tampilan</p>
+        </div>
+
+        <div class="gallery-bento" id="galleryGrid">
+          <button type="button" class="gallery-tile tile-wide anim-reveal" data-anim="mosaic-zoom" data-index="0" aria-label="Buka foto prewedding 1">
+            <img src="bg4.jpg" alt="Prewedding Dian &amp; Shafwan 1" class="gallery-img pos-center-mid" loading="lazy">
+            <span class="tile-frame" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" class="gallery-tile tile-tall anim-reveal" data-anim="mosaic-left" data-index="1" aria-label="Buka foto prewedding 2">
+            <img src="bg2.jpg" alt="Prewedding Dian &amp; Shafwan 2" class="gallery-img pos-center-top" loading="lazy">
+            <span class="tile-frame" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" class="gallery-tile tile-tall anim-reveal" data-anim="mosaic-right" data-index="2" aria-label="Buka foto prewedding 3">
+            <img src="bg3.jpg" alt="Prewedding Dian &amp; Shafwan 3" class="gallery-img pos-center-top" loading="lazy">
+            <span class="tile-frame" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" class="gallery-tile tile-wide anim-reveal" data-anim="mosaic-curtain" data-index="3" aria-label="Buka foto prewedding 4">
+            <img src="bg5.jpg" alt="Prewedding Dian &amp; Shafwan 4" class="gallery-img pos-seated" loading="lazy">
+            <span class="tile-frame" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" class="gallery-tile tile-tall anim-reveal" data-anim="mosaic-left" data-index="4" aria-label="Buka foto prewedding 5">
+            <img src="bg6.jpg" alt="Prewedding Dian &amp; Shafwan 5" class="gallery-img pos-center-top" loading="lazy">
+            <span class="tile-frame" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" class="gallery-tile tile-tall anim-reveal" data-anim="mosaic-right" data-index="5" aria-label="Buka foto prewedding 6">
+            <img src="bg7.jpg" alt="Prewedding Dian &amp; Shafwan 6" class="gallery-img pos-center-mid" loading="lazy">
+            <span class="tile-frame" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" class="gallery-tile tile-tall anim-reveal" data-anim="mosaic-left" data-index="6" aria-label="Buka foto prewedding 7">
+            <img src="bg8.jpg" alt="Prewedding Dian &amp; Shafwan 7" class="gallery-img pos-center-mid" loading="lazy">
+            <span class="tile-frame" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" class="gallery-tile tile-tall anim-reveal" data-anim="mosaic-right" data-index="7" aria-label="Buka foto prewedding 8">
+            <img src="bg1.jpg" alt="Prewedding Dian &amp; Shafwan 8" class="gallery-img pos-center-mid" loading="lazy">
+            <span class="tile-frame" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" class="gallery-tile tile-portrait anim-reveal" data-anim="mosaic-zoom" data-index="8" aria-label="Buka foto prewedding 9">
+            <img src="bg9.jpg" alt="Prewedding Dian &amp; Shafwan 9" class="gallery-img pos-center-top" loading="lazy">
+            <span class="tile-frame" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" class="gallery-tile tile-tall anim-reveal" data-anim="mosaic-left" data-index="9" aria-label="Buka foto mempelai wanita">
+            <img src="bride.jpg" alt="Nurdian Alfahera, S.Pd" class="gallery-img pos-center-top" loading="lazy">
+            <span class="tile-frame" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" class="gallery-tile tile-tall anim-reveal" data-anim="mosaic-right" data-index="10" aria-label="Buka foto mempelai pria">
+            <img src="groom.jpg" alt="Shafwan" class="gallery-img pos-center-top" loading="lazy">
+            <span class="tile-frame" aria-hidden="true"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Wedding Gift (BRI Accounts) -->
+      <section class="slide slide-6" id="slide-6">
+        <div class="slide-section-intro anim-reveal" data-anim="soft-glide-down">
+          <p class="section-kicker">Tanda Kasih</p>
+          <h2 class="section-title">Wedding Gift</h2>
+          <p class="section-desc">
+            Doa restu Bapak/Ibu/Saudara/i merupakan karunia terindah bagi kami. Apabila berkenan memberikan tanda kasih, dapat disalurkan melalui rekening berikut:
+          </p>
+        </div>
+
+        <div class="gift-stack">
+          <!-- BRI Card 1 -->
+          <article class="bank-card anim-reveal" data-anim="vault-flip-1">
+            <div class="bank-card-shine" aria-hidden="true"></div>
+            <div class="bank-card-top">
+              <div class="bank-chip" aria-hidden="true"><span></span></div>
+              <span class="bank-brand">BANK BRI</span>
+            </div>
+            <div class="bank-card-mid">
+              <p class="bank-label">Nomor Rekening</p>
+              <p class="bank-number">064501033205502</p>
+            </div>
+            <div class="bank-card-bot">
+              <div>
+                <p class="bank-label">Atas Nama</p>
+                <p class="bank-owner">Nurdian Alfahera</p>
+              </div>
+              <button type="button" class="btn-copy-rek" data-copy="064501033205502">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Salin</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- BRI Card 2 -->
+          <article class="bank-card anim-reveal" data-anim="vault-flip-2">
+            <div class="bank-card-shine" aria-hidden="true"></div>
+            <div class="bank-card-top">
+              <div class="bank-chip" aria-hidden="true"><span></span></div>
+              <span class="bank-brand">BANK BRI</span>
+            </div>
+            <div class="bank-card-mid">
+              <p class="bank-label">Nomor Rekening</p>
+              <p class="bank-number">503301054480539</p>
+            </div>
+            <div class="bank-card-bot">
+              <div>
+                <p class="bank-label">Atas Nama</p>
+                <p class="bank-owner">Shafwan</p>
+              </div>
+              <button type="button" class="btn-copy-rek" data-copy="503301054480539">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Salin</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Pesan & Doa Restu -->
+      <section class="slide slide-7" id="slide-7">
+        <div class="slide-section-intro anim-reveal" data-anim="soft-glide-down">
+          <p class="section-kicker">Ucapan &amp; Doa</p>
+          <h2 class="section-title">Kirim Pesan</h2>
+          <p class="section-desc">Tuliskan doa serta ucapan terbaik untuk kedua mempelai</p>
+        </div>
+
+        <div class="wishes-card anim-reveal" data-anim="parchment-rise">
+          <form class="wishes-form" id="wishesForm">
+            <div class="form-field">
+              <label for="wishName">Nama Lengkap</label>
+              <input type="text" id="wishName" name="wishName" placeholder="Contoh: Andi Pratama" maxlength="60" required>
+            </div>
+
+            <div class="form-field">
+              <label for="wishStatus">Konfirmasi Kehadiran</label>
+              <select id="wishStatus" name="wishStatus">
+                <option value="Hadir">InsyaAllah Hadir</option>
+                <option value="Ragu-ragu">Masih Menyesuaikan</option>
+                <option value="Tidak Hadir">Berhalangan Hadir</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="wishMessage">Pesan &amp; Doa</label>
+              <textarea id="wishMessage" name="wishMessage" rows="3" placeholder="Tuliskan doa restu untuk Dian &amp; Shafwan..." maxlength="320" required></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit-wish">
+              <span>Kirim Pesan</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+            </button>
+          </form>
+
+          <div class="wishes-divider">
+            <span id="wishesCountLabel">Daftar Ucapan</span>
+          </div>
+
+          <div class="wishes-list" id="wishesList" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Ucapan Terimakasih (bg9.jpg) -->
+      <section class="slide slide-8 anim-reveal" id="slide-8" data-anim="closing-bloom">
+        <div class="closing-card">
+          <div class="closing-photo-wrap">
+            <img src="bg9.jpg" alt="Dian &amp; Shafwan" class="closing-photo">
+            <div class="closing-top-veil" aria-hidden="true"></div>
+            <div class="closing-bottom-veil" aria-hidden="true"></div>
+
+            <div class="closing-top-badge">
+              <span>10 . 01 . 2027</span>
+            </div>
+
+            <div class="closing-content">
+              <p class="closing-kicker">Ucapan Terima Kasih</p>
+              <p class="closing-text">
+                Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+              </p>
+              <p class="closing-salam">Wassalamu’alaikum Warahmatullahi Wabarakatuh</p>
+              <h2 class="closing-couple">Dian &amp; Shafwan</h2>
+
+              <button type="button" class="btn-back-top" id="btnBackTop">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+                <span>Kembali ke Atas</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Full-screen Lightbox for Gallery -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Penampil Foto Galeri" aria-hidden="true">
+      <button type="button" class="lb-close" id="lbClose" aria-label="Tutup galeri">&times;</button>
+      <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Foto sebelumnya">&#8249;</button>
+      <div class="lb-stage">
+        <img src="" alt="" class="lb-img" id="lbImg">
+        <p class="lb-caption" id="lbCaption"></p>
+      </div>
+      <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Foto berikutnya">&#8250;</button>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" src="musik.mp3" loop preload="auto"></audio>
+
+    <!-- Floating Music Control Disc -->
+    <button type="button" class="music-fab" id="musicToggle" aria-label="Putar atau jeda musik undangan" aria-pressed="false">
+      <svg class="music-icon-note" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V5l12-2v13"/>
+        <circle cx="6" cy="18" r="3"/>
+        <circle cx="18" cy="16" r="3"/>
+      </svg>
+      <span class="music-slash" aria-hidden="true"></span>
+    </button>
+
+    <!-- Subtle Floating Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
